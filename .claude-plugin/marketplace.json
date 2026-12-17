@@ -1,0 +1,15 @@
+{
+  "name": "polvo-cloud",
+  "description": "The Polvo Cloud plugin for Claude, from CO2 Lab. / O plugin do Polvo Cloud para o Claude, da CO2 Lab.",
+  "owner": {
+    "name": "CO2 Lab",
+    "url": "https://polvocloud.dev"
+  },
+  "plugins": [
+    {
+      "name": "polvo",
+      "source": "./",
+      "description": "Machines, sessions, boards, roadmap, Quality and agent questions from your Polvo Cloud organization."
+    }
+  ]
+}
