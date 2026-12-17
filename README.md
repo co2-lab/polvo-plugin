@@ -17,8 +17,8 @@ one of your machines and follow it for you.
 
 - **The Polvo Cloud connector** (`.mcp.json`): the remote MCP server at `https://api.polvocloud.dev/mcp`.
   On first use Claude opens the Polvo Cloud sign-in in your browser (OAuth 2.1 with PKCE). You choose
-  the organization and the permissions; nothing is stored in this plugin, and you can revoke the access
-  at any time in the Polvo Cloud portal.
+  the organization and the permissions; nothing is stored in this plugin. To cut the access, disconnect
+  Polvo Cloud in Claude.
 - **Six skills**, in English and Portuguese, that teach Claude how to use the tools well:
 
   | Skill | What it covers |
@@ -65,8 +65,8 @@ abra uma sessão numa das suas máquinas e acompanhe por você.
 
 - **O conector do Polvo Cloud** (`.mcp.json`): o servidor MCP remoto em `https://api.polvocloud.dev/mcp`.
   No primeiro uso o Claude abre o login do Polvo Cloud no navegador (OAuth 2.1 com PKCE). Você escolhe a
-  organização e as permissões; nada fica guardado neste plugin, e o acesso pode ser revogado a qualquer
-  momento no portal do Polvo Cloud.
+  organização e as permissões; nada fica guardado neste plugin. Para cortar o acesso, desconecte o
+  Polvo Cloud no Claude.
 - **Seis skills**, em português e em inglês, que ensinam o Claude a usar bem as ferramentas: as máquinas
   e a carga (`/polvo:machines`); as sessões e o que cada uma faz (`/polvo:sessions`); os boards e o
   roadmap de um projeto (`/polvo:board`); a Qualidade (`/polvo:quality`); as dúvidas e os pedidos de
