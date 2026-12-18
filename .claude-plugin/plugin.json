@@ -1,13 +1,14 @@
 {
   "name": "polvo",
   "displayName": "Polvo Cloud",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Follow and drive your Polvo Cloud organization from Claude: machines and load, agent sessions, project boards and roadmap, Quality, and the questions your agents leave for you. / Acompanhe e conduza a sua organização no Polvo Cloud pelo Claude: máquinas e carga, sessões de agentes, boards e roadmap dos projetos, Qualidade e as dúvidas que os agentes deixam para você.",
   "author": {
     "name": "CO2 Lab",
     "url": "https://polvocloud.dev"
   },
   "homepage": "https://polvocloud.dev",
+  "documentationUrl": "https://polvocloud.dev/claude",
   "repository": "https://github.com/co2-lab/polvo-plugin",
   "license": "Elastic-2.0",
   "keywords": [
