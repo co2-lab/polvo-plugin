@@ -34,6 +34,34 @@ Every skill tells Claude to read freely, to act only when you asked for that act
 explicit confirmation before any tool that Polvo Cloud marks as destructive (for example running a
 command, typing into a terminal, answering a permission request, closing a session or deleting a card).
 
+### What the tools can do in your name
+
+Besides reading, the Polvo Cloud tools can act in your organization, always with your role and, for the
+ones marked destructive, only after you confirm in Claude. In plain words, they can:
+
+- **Run and type on your machines**: run a shell command on one of the organization's enrolled machines,
+  inside the directories its policy allows (`run_command`); open an agent or shell session, send it a
+  prompt or a key, type into its terminal and close it (`open_session`, `send_prompt`, `send_input`,
+  `key`, `close_session`); see a machine's screen and click, scroll or type on it (`click`, `scroll`,
+  `type`). These are how you troubleshoot what an agent hit during the project flow; every command goes
+  to the organization's audit log.
+- **Hand work to agents**: give an agent an Anchors task (`dispatch_task`), let agents take, finish or
+  discard Polvo board cards (`claim_next_card`, `finish_card`, `discard_card`, `release_decided`).
+- **Send answers on your behalf**: answer an agent's permission request or a question left on a card,
+  or ask a person a question (`answer_permission`, `answer_card`, `ask_user`).
+- **Create, change and delete project data**: create a project or clone a repository onto a machine
+  (`create_project`, `import_repository`); create, edit, move and delete Polvo boards and cards, change
+  their columns, archive and restore boards (`create_board`, `update_board`, `set_columns`,
+  `archive_board`, `restore_board`, `delete_board`, `create_card`, `update_card`, `move_card`,
+  `delete_card`).
+- **Change access to secrets**: store, grant, ungrant and revoke vault credentials for machines and
+  projects, and request an export of a credential that an admin must authorize in the portal
+  (`set_credential`, `grant_credential`, `ungrant_credential`, `revoke_credential`, `export_credential`,
+  `read_export`). Secret values are never returned otherwise.
+
+The tools cannot pay, publish anything outside your organization, or reach machines that are not
+enrolled in it.
+
 ### What it sends and where
 
 The plugin runs no local code, hooks or scripts. Claude calls the tools of the Polvo Cloud MCP server
@@ -76,6 +104,35 @@ abra uma sessão numa das suas máquinas e acompanhe por você.
 Toda skill manda o Claude ler à vontade, agir só quando você pediu aquela ação e pedir a sua confirmação
 explícita antes de qualquer ferramenta que o Polvo Cloud marca como destrutiva (por exemplo rodar um
 comando, digitar num terminal, responder um pedido de permissão, encerrar uma sessão ou excluir um card).
+
+### O que as ferramentas podem fazer em seu nome
+
+Além de ler, as ferramentas do Polvo Cloud podem agir na sua organização, sempre com o seu papel e, nas
+marcadas como destrutivas, só depois que você confirmar no Claude. Em palavras simples, elas podem:
+
+- **Rodar e digitar nas suas máquinas**: rodar um comando no shell de uma máquina cadastrada na
+  organização, dentro dos diretórios que a política dela permite (`run_command`); abrir uma sessão de
+  agente ou de shell, mandar um prompt ou uma tecla, digitar no terminal e encerrá-la (`open_session`,
+  `send_prompt`, `send_input`, `key`, `close_session`); ver a tela de uma máquina e clicar, rolar ou
+  digitar nela (`click`, `scroll`, `type`). É assim que você resolve o que um agente encontrou no fluxo
+  do projeto; todo comando vai para a auditoria da organização.
+- **Entregar trabalho aos agentes**: dar a um agente uma tarefa do Anchors (`dispatch_task`), deixar os
+  agentes pegarem, concluírem ou descartarem cards dos boards do Polvo (`claim_next_card`,
+  `finish_card`, `discard_card`, `release_decided`).
+- **Responder por você**: responder o pedido de permissão de um agente ou a dúvida deixada num card, ou
+  perguntar algo a uma pessoa (`answer_permission`, `answer_card`, `ask_user`).
+- **Criar, mudar e apagar dados de projeto**: criar um projeto ou clonar um repositório numa máquina
+  (`create_project`, `import_repository`); criar, editar, mover e excluir boards e cards do Polvo, mudar
+  as colunas, arquivar e restaurar boards (`create_board`, `update_board`, `set_columns`,
+  `archive_board`, `restore_board`, `delete_board`, `create_card`, `update_card`, `move_card`,
+  `delete_card`).
+- **Mudar o acesso a segredos**: guardar, associar, desassociar e revogar credenciais do cofre para
+  máquinas e projetos, e pedir a cópia de uma credencial que quem administra precisa autorizar no portal
+  (`set_credential`, `grant_credential`, `ungrant_credential`, `revoke_credential`,
+  `export_credential`, `read_export`). Fora isso, o valor de um segredo nunca volta.
+
+As ferramentas não pagam nada, não publicam nada fora da sua organização e não alcançam máquinas que
+não estejam cadastradas nela.
 
 ### O que ele envia e para onde
 
